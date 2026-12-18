@@ -11,15 +11,15 @@ trunk, the engine build, the tap (feature source) and the run manifest. Percenta
 | GPU / RAM | NVIDIA GeForce RTX 4070 Ti SUPER 16 GB, driver 616.92 / 32 GB |
 | Trunk A ("kit") | ISTA-DASLab Qwen4-35B-A3B GSQ-RCO IQ2_S, shard 1 (sha256 d7d93422…) + PLE table IQ4_NL (NanoPlus-V3 shard 2) on the host, ctx 32k, `-ub 512` |
 | Trunk B ("mainstream") | unsloth/Qwen4-35B-A3B-GGUF UD-IQ2_XS, both shards (790e2aa9… / 419b9385…), PLE on the host, ctx 32k, `-ub 512` |
-| Engine, attn_mix build | Unsloth fork b12966 (`e49c75f`, `lm-studio-serv-tap`) with the mixed-stream DFlash2 tap (`--spec-draft-feature-source attn_mix`) |
+| Engine, attn_mix build | Unsloth fork b12966 (`e49c75f`) with the mixed-stream DFlash2 tap (`--spec-draft-feature-source attn_mix`) |
 | Engine, stock | mainline b13304 (`2dbf557c4`), default tap `hc_stream_mean` |
 | Drafts | B0 RadixArk Q8_0 (`1e439e77…`), B1 dari-ai Agent Q8_0 (`7372805c…`), B4 merge IQ4_NL+BF16 selectors (`96ba1d58…`), B5 merge Q2_KX (`18db7074…`), `--spec-type draft-dflash2`, `n_max 4`, `p_min 0` |
-| Agent trajectories | `qr_agentloop.py` / `v3w8_agentloop.py`: fake repo, 5 tools, 6 tasks per set (RU/EN), up to 14 turns, greedy (T 0), tau from `/metrics` counters |
-| Cells | `dc bench.probe`, 600 tokens, code think-off (`en-code`, `ru-code`), prose think-on (`en-prose`, `ru-prose`), lane contract T 1.0 / top_p 0.95 / top_k 20 |
+| Agent trajectories | agent stand of the lab tooling (not part of this repository): fake repo, 5 tools, 6 tasks per set (RU/EN), up to 14 turns, greedy (T 0), tau from `/metrics` counters |
+| Cells | cell probe of the lab tooling, 600 tokens, code think-off (`en-code`, `ru-code`), prose think-on (`en-prose`, `ru-prose`), lane contract T 1.0 / top_p 0.95 / top_k 20 |
 | Verdicts | tau: same sign in both task sets (restarts) and >= 8 % -> SIGNIFICANT, same sign < 8 % -> HINT, opposite signs -> NOISE; decode threshold 10 % |
-| GPU state | `gpu_state.py` PASS before every chain (SM 2640-2850 MHz, decode of the control lane >= 85 t/s) |
+| GPU state | a control lane before every chain: clocks at reference (SM 2640-2850 MHz), decode >= 85 t/s; otherwise decode rates are marked not valid |
 
-## Agent trajectories, kit trunk, attn_mix build (S-431, `runs/qc05_summary.json`)
+## Agent trajectories, kit trunk, attn_mix build (run of 17.12)
 
 tau = tokens per verification round; decode = tokens/s of generated text over the whole run. Two independent task sets (pset 1, pset 2).
 
@@ -35,7 +35,7 @@ Merge against the best parent (dari-ai): tau +1.1 % / +0.8 %, decode +2.7 % / +1
 
 Tokens generated per run differ between drafts (greedy trajectories diverge numerically between drafts): pset 1 B0 / B1 / B4 = 3268 / 2585 / 2558 rounds; acceptance 41.5 / 59.1 / 59.9 %.
 
-## Agent trajectories, kit trunk, stock mainline b13304 (mean tap) (P2, `runs/qr_stock_agents.json`)
+## Agent trajectories, kit trunk, stock mainline b13304 (mean tap) (run of 18.12, mainline)
 
 | Draft | tau | decode, t/s | d-tau vs B0 | d-decode vs B0 | acceptance |
 |---|---:|---:|---|---|---:|
@@ -45,7 +45,7 @@ Tokens generated per run differ between drafts (greedy trajectories diverge nume
 
 Against the attn_mix build of the same kit trunk: RadixArk -17.7 %, dari-ai -13.7 %, merge -14.5 % tau. All three cards were trained on the mixed attention stream and lose on the mean tap; the merge keeps its lead over RadixArk on both engines.
 
-## Agent trajectories, kit trunk, Unsloth fork release build b12966 (unpatched: mean tap, no feature-source flag) (P2 addendum, `runs/qr_unsloth_agents.json`)
+## Agent trajectories, kit trunk, Unsloth fork release build b12966 (unpatched: mean tap, no feature-source flag) (run of 18.12, release build)
 
 | Draft | tau | decode, t/s | d-tau vs B0 | d-decode vs B0 | acceptance |
 |---|---:|---:|---|---|---:|
@@ -55,7 +55,7 @@ Against the attn_mix build of the same kit trunk: RadixArk -17.7 %, dari-ai -13.
 
 Against the attn_mix build of the same trunk (pset 1): RadixArk -20.4 %, merge -17.3 % tau. The release build of the fork has no `--spec-draft-feature-source`; it feeds the mean tap like mainline.
 
-## Agent trajectories, mainstream trunk UD-IQ2_XS, attn_mix build (P3, `runs/qr_ud_agents.json`)
+## Agent trajectories, mainstream trunk UD-IQ2_XS, attn_mix build (run of 18.12)
 
 ### n4
 
@@ -121,7 +121,7 @@ Pool of the first pass: tau -3.9 %, decode -2.6 % vs B0 - opposite sign to the s
 
 Pool: tau +2.9 %, decode +3.8 % vs B0 (one pass, n = 4 cells; no verdict).
 
-## Cells, kit trunk, attn_mix build (S-431, 2 restarts x 4 materials)
+## Cells, kit trunk, attn_mix build (2 restarts x 4 materials, run of 17.12)
 
 | Draft | tau | decode, t/s | d-tau per restart | d-decode per restart | cells below the base draft | Verdict |
 |---|---:|---:|---|---|---:|---|
@@ -142,7 +142,7 @@ General text: parity with the base draft on both drafts (tau within +-8 %, mixed
 | iq4nl-bf16sel | 1/3 ('en-code') | 2 | en-code-2 137 chars (~34 tokens), ru-code 157 chars (~39 tokens) | 0 |
 | q2kx | 1/3 ('en-code') | 2 | en-code-2 137 chars (~34 tokens), ru-code 157 chars (~39 tokens) | 0 |
 
-The same class as every DFlash2 pair on this fork (batch verification and single-token decoding give marginally different logits; №48 of the lab notes): no early divergences, 34-39 tokens of common prefix before the first near tie.
+The same class as every DFlash2 pair on this fork (batch verification and single-token decoding give marginally different logits): no early divergences, 34-39 tokens of common prefix before the first near tie.
 
 ## Memory per card (draft side, kit trunk, ctx 32k, attn_mix build)
 
@@ -172,6 +172,6 @@ The three published files were produced on 17.12 with the torch/gguf-py tooling 
 
 ## What was tried and is not in the repository
 
-* Reduced draft vocabulary head (`d2t`, 149k token ids, head Q4_K from the trunk's `output.weight`), isolated as B2 minus B4 (same body): decode +1.0 % / +1.4 %, tau -0.5 % / -0.5 % on agent trajectories for +156 MB of VRAM - not a lever on this trunk (S-431).
+* Reduced draft vocabulary head (`d2t`, 149k token ids, head Q4_K from the trunk's `output.weight`), isolated as B2 minus B4 (same body): decode +1.0 % / +1.4 %, tau -0.5 % / -0.5 % on agent trajectories for +156 MB of VRAM - not a lever on this trunk.
 * Dual-tap training (one card for both feature sources) - not tried; the stock engine result above says a card keeps 86-88 % of its tau on the mean tap.
 

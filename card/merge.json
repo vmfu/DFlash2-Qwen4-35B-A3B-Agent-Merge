@@ -1,5 +1,5 @@
 {
- "base": "F:/Data/Models/LLM/Qwen4-DFlash2-RadixArk/dflash2-Qwen4-35B-A3B-BF16.gguf",
+ "base": "dflash2-Qwen4-35B-A3B-BF16.gguf",
  "base_sha256": "7cd271cc9f0bd10f1603f1933ae3bad1e62077f5e9eb009f70b794ed1dfe2c3c",
  "parents": [
   {

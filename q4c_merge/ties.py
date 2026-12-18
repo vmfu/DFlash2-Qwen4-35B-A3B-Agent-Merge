@@ -103,7 +103,7 @@ def merge_files(base_path: str, parents: list[tuple[str, str, float]], out_path:
         if dict(g.tensors) != base_tensors:
             raise SystemExit(f"{label}: tensor directory differs from the base template")
         gp.append((label, path, coef, g.data_start))
-    manifest = {"base": base_path, "base_sha256": sha256_file(base_path), "parents": [], "density": density, "tensors": {}}
+    manifest = {"base": os.path.basename(base_path), "base_sha256": sha256_file(base_path), "parents": [], "density": density, "tensors": {}}
     shutil.copyfile(base_path, out_path)
     with open(base_path, "rb") as fb, open(out_path, "r+b") as out:
         files = [(label, open(path, "rb"), dsz) for label, path, coef, dsz in gp]

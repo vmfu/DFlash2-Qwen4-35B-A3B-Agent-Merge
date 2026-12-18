@@ -66,7 +66,7 @@ llama-server -m <Qwen4-35B-A3B GGUF> -c 32768 -ngl 99 -fa on --temp 1.0 \
 
 The target must be loaded with its per-layer embedding table (`--ple <shard 2>` for the ISTA GSQ-RCO quants, where the table is the NanoPlus-V3 shard 2; for unsloth quants the second shard holds it).
 
-**Feature source.** The three parents were trained on the mixed attention stream of the target (`attn_mix`). Stock llama.cpp feeds a Qwen4 draft the mean of the four resident streams (`hc_stream_mean`); every card then loses 14-20 % tau (see "Running on stock llama.cpp"). A build that taps the mixed stream - the `LLAMA_Q4EXP_TAP=mixed` patch of this repository's engine notes, or an engine with `--spec-draft-feature-source attn_mix` - gives the numbers in the first table.
+**Feature source.** The three parents were trained on the mixed attention stream of the target (`attn_mix`). Stock llama.cpp feeds a Qwen4 draft the mean of the four resident streams (`hc_stream_mean`); every card then loses 14-20 % tau (see "Running on stock llama.cpp"). A build that taps the mixed stream - an engine with `--spec-draft-feature-source attn_mix`, such as the Unsloth fork with the tap patch - gives the numbers in the first table.
 
 ## Tokens per verification round
 
