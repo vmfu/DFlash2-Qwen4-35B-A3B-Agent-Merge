@@ -1,0 +1,10 @@
+{
+ "src": "qc__model.safetensors",
+ "src_sha256": "8cee149f1f954958cba8750652266c45e9f6e18d73b5f0606b650bde41ac1255",
+ "template": "dflash2-Qwen4-35B-A3B-BF16.gguf",
+ "out": "quantmind-ua-bf16.pkg.gguf",
+ "out_size": 801484832,
+ "out_sha256": "ca93f00ccf4d15b5abf411e896b910fd4400d0d87fb051b9f5eefe5d00296b0c",
+ "tensors": 81,
+ "unused_in_safetensors": []
+}

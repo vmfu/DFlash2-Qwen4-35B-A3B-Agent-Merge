@@ -1,0 +1,31 @@
+DFlash2 draft merge for Qwen4-35B-A3B ("Agent-Merge") for llama.cpp
+Copyright 2026 ARRANCORE · vmfu
+(ARRANCORE on Hugging Face, vmfu on GitHub)
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository is a training-free TIES merge of three DFlash2 draft bodies that their
+authors published under the Apache License 2.0. The three parents are:
+
+* Qwen4-35B-A3B-Dflash2 by RadixArk
+  https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2
+  Apache License 2.0. The base of the merge and the GGUF layout template: every tensor
+  of the merged body is its tensor plus the merged task vectors.
+
+* Qwen4-35B-A3B-DFlash2-Agent by dari-ai
+  https://huggingface.co/dari-ai/Qwen4-35B-A3B-DFlash2-Agent
+  Apache License 2.0. A fine-tune of the RadixArk draft; task weight 0.55 in the merge.
+
+* Qwen4-35B-A3B-DFlash2-Uncensored-Agent by quant-mind
+  https://huggingface.co/quant-mind/Qwen4-35B-A3B-DFlash2-Uncensored-Agent
+  Apache License 2.0. A fine-tune of the RadixArk draft; task weight 0.25 in the merge.
+
+The cards are derivatives of these works under the Apache License 2.0. The merge recipe
+(density 0.75, trim / elect / merge) is described in the model card and implemented in
+q4c_merge/ties.py. TIES-Merging: Yadav, Tam, Menon, Tan, Fatemi (2023), "Ties-Merging:
+Resolving Interference When Merging Models", NeurIPS 2023, arXiv:2306.01708.
+
+The target model, Qwen4-35B-A3B by Qwen (Apache License 2.0), is not distributed here:
+the draft borrows the target's token embedding and output head at run time.
+
+The cards were quantized with llama-quantize from llama.cpp (MIT license); llama.cpp is
+not distributed here.

@@ -1,0 +1,164 @@
+{
+ "composite": {
+  "file": "ties_pkg_test.gguf",
+  "size": 801484832,
+  "sha256": "df2d819aee92d0d92019915e726a922d5c150e88b95cd524b43fc7df08538c9e"
+ },
+ "recipes": {
+  "bf16": {
+   "base_type": null,
+   "overrides": []
+  },
+  "iq4nl-bf16sel": {
+   "base_type": "IQ4_NL",
+   "overrides": [
+    "selector_.*\\.weight=BF16",
+    "blk\\..*\\.conv_proj\\.weight=BF16"
+   ]
+  },
+  "q2kx": {
+   "base_type": "Q4_K",
+   "overrides": [
+    "blk\\..*\\.ffn_(gate|up|down)\\.weight=Q2_K",
+    "blk\\..*\\.conv_proj\\.weight=Q2_K",
+    "selector_hidden\\.weight=Q5_K",
+    "selector_(predecessor|successor)\\.weight=Q3_K",
+    "fc\\.weight=Q4_K"
+   ]
+  }
+ },
+ "cards": {
+  "bf16": {
+   "file": "DFlash2-Qwen4-35B-A3B-Agent-Merge-bf16.gguf",
+   "size": 801484832,
+   "sha256": "df2d819aee92d0d92019915e726a922d5c150e88b95cd524b43fc7df08538c9e",
+   "seconds": 0.0,
+   "n_tensors": 81,
+   "groups": {
+    "selector_hidden.weight": {
+     "type": "BF16",
+     "n": 1,
+     "bytes": 1048576
+    },
+    "selector_predecessor.weight": {
+     "type": "BF16",
+     "n": 1,
+     "bytes": 127139840
+    },
+    "selector_successor.weight": {
+     "type": "BF16",
+     "n": 1,
+     "bytes": 127139840
+    },
+    "fc.weight": {
+     "type": "BF16",
+     "n": 1,
+     "bytes": 41943040
+    },
+    "enc.output_norm.weight": {
+     "type": "F32",
+     "n": 1,
+     "bytes": 8192
+    },
+    "blk": {
+     "type": "F32",
+     "n": 75,
+     "bytes": 493245440
+    },
+    "output_norm.weight": {
+     "type": "F32",
+     "n": 1,
+     "bytes": 8192
+    }
+   }
+  },
+  "iq4nl-bf16sel": {
+   "file": "DFlash2-Qwen4-35B-A3B-Agent-Merge-iq4nl-bf16sel.gguf",
+   "size": 417116192,
+   "sha256": "96ba1d58a15300b1afc61ae077dbf3c1cf9b922a06f9a9fd6e5e356d20b81aa9",
+   "seconds": 89.2,
+   "n_tensors": 81,
+   "groups": {
+    "enc.output_norm.weight": {
+     "type": "F32",
+     "n": 1,
+     "bytes": 8192
+    },
+    "fc.weight": {
+     "type": "IQ4_NL",
+     "n": 1,
+     "bytes": 11796480
+    },
+    "output_norm.weight": {
+     "type": "F32",
+     "n": 1,
+     "bytes": 8192
+    },
+    "selector_hidden.weight": {
+     "type": "BF16",
+     "n": 1,
+     "bytes": 1048576
+    },
+    "selector_predecessor.weight": {
+     "type": "BF16",
+     "n": 1,
+     "bytes": 127139840
+    },
+    "selector_successor.weight": {
+     "type": "BF16",
+     "n": 1,
+     "bytes": 127139840
+    },
+    "blk": {
+     "type": "F32",
+     "n": 75,
+     "bytes": 139023360
+    }
+   }
+  },
+  "q2kx": {
+   "file": "DFlash2-Qwen4-35B-A3B-Agent-Merge-q2kx.gguf",
+   "size": 172541984,
+   "sha256": "18db7074ff30abf8fb570951147e35c1d0729f440940ed18184817b2edc03871",
+   "seconds": 22.9,
+   "n_tensors": 81,
+   "groups": {
+    "enc.output_norm.weight": {
+     "type": "F32",
+     "n": 1,
+     "bytes": 8192
+    },
+    "fc.weight": {
+     "type": "Q4_K",
+     "n": 1,
+     "bytes": 94371840
+    },
+    "output_norm.weight": {
+     "type": "F32",
+     "n": 1,
+     "bytes": 8192
+    },
+    "selector_hidden.weight": {
+     "type": "Q5_K",
+     "n": 1,
+     "bytes": 2883584
+    },
+    "selector_predecessor.weight": {
+     "type": "Q3_K",
+     "n": 1,
+     "bytes": 109260800
+    },
+    "selector_successor.weight": {
+     "type": "Q3_K",
+     "n": 1,
+     "bytes": 109260800
+    },
+    "blk": {
+     "type": "F32",
+     "n": 75,
+     "bytes": 321868800
+    }
+   }
+  }
+ }
+}

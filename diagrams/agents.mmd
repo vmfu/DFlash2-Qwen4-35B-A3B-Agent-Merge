@@ -1,0 +1,11 @@
+flowchart TB
+    subgraph K["attn_mix build: tau per round"]
+        direction LR
+        K0["RadixArk base<br/>tau 2.66 / 2.71"] --> K1["dari-ai Agent<br/>tau 3.36 / 3.30"] --> K2["Agent-Merge<br/>tau 3.40 / 3.33<br/>+28 % / +23 %"]
+    end
+    subgraph S["stock llama.cpp, mean tap"]
+        direction LR
+        S0["RadixArk base<br/>tau 2.19"] --> S1["dari-ai Agent<br/>tau 2.90"] --> S2["Agent-Merge<br/>tau 2.91<br/>+33 %"]
+    end
+    style K2 fill:#ffe9a8,stroke:#b8860b
+    style S2 fill:#ffe9a8,stroke:#b8860b

@@ -1,0 +1,10 @@
+{
+ "src": "q4pd__model.safetensors",
+ "src_sha256": "c2f9f5cf51477acd210f79da64de2cba8053b784979bc8e3d4995cefc96e8b39",
+ "template": "DFlash2-Qwen4-35B-A3B-Agent-Merge-bf16.gguf",
+ "out": "dari-bf16.pkg.gguf",
+ "out_size": 801484832,
+ "out_sha256": "ce7d181bcee8607a5f4cce511b63188400a1d7b012ff5865b718fe2f949c7eb9",
+ "tensors": 81,
+ "unused_in_safetensors": []
+}

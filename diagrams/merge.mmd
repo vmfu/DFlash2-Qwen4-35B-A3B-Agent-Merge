@@ -1,0 +1,8 @@
+flowchart LR
+    R["RadixArk draft<br/>safetensors<br/>base of the merge"] --> C0["convert<br/>to GGUF<br/>(layout template)"] --> T
+    D["dari-ai Agent<br/>safetensors<br/>weight 0.55"] --> C1["convert<br/>to GGUF"] --> T
+    Q["quant-mind Agent<br/>safetensors<br/>weight 0.25"] --> C2["convert<br/>to GGUF"] --> T
+    T["TIES merge<br/>density 0.75<br/>trim, elect, merge"] --> B["bf16 card<br/>801 MB"]
+    B --> A["IQ4_NL + BF16 selectors<br/>417 MB<br/>recommended"]
+    B --> Z["Q2_KX mix<br/>173 MB<br/>smallest"]
+    style A fill:#ffe9a8,stroke:#b8860b

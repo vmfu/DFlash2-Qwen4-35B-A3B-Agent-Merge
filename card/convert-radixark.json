@@ -1,0 +1,10 @@
+{
+ "src": "q4pr__model.safetensors",
+ "src_sha256": "50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d",
+ "template": "DFlash2-Qwen4-35B-A3B-Agent-Merge-bf16.gguf",
+ "out": "radixark-bf16.pkg.gguf",
+ "out_size": 801484832,
+ "out_sha256": "7cd271cc9f0bd10f1603f1933ae3bad1e62077f5e9eb009f70b794ed1dfe2c3c",
+ "tensors": 81,
+ "unused_in_safetensors": []
+}

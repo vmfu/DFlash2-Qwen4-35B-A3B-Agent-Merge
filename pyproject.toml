@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "q4c-merge"
+version = "1.0.0"
+description = "Training-free TIES merge of DFlash2 draft bodies for Qwen4-35B-A3B: safetensors to GGUF, merge, quantization recipe"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.urls]
+Homepage = "https://github.com/vmfu/DFlash2-Qwen4-35B-A3B-Agent-Merge"
+Repository = "https://github.com/vmfu/DFlash2-Qwen4-35B-A3B-Agent-Merge"
+Model = "https://huggingface.co/ARRANCORE/DFlash2-Qwen4-35B-A3B-Agent-Merge"
+
+[tool.setuptools]
+packages = ["q4c_merge"]
